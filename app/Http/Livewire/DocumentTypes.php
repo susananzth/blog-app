@@ -2,9 +2,9 @@
 
 namespace App\Http\Livewire;
 
-use DB;
 use App\Http\Requests\DocumentTypeRequest;
 use App\Models\DocumentType;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Title;
 use Livewire\Component;

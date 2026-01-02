@@ -14,6 +14,9 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
+    /**
+     * The current password being used by the factory.
+     */
     protected static ?string $password;
 
     /**
@@ -24,15 +27,16 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'first_name'        => fake()->firstName(),
-            'last_name'         => fake()->lastName(),
+            'first_name'        => $this->faker->firstName(),
+            'last_name'         => $this->faker->lastName(),
+            'username'          => $this->faker->userName(),
             'document_type_id'  => DocumentType::inRandomOrder()->first()->id,
             'document_number'   => strval(fake()->randomNumber(8, true)),
             'city_id'           => City::inRandomOrder()->first()->id,
             'address'           => fake()->streetAddress(),
             'phone_code_id'     => Country::inRandomOrder()->first()->id,
-            'phone'             => strval(fake()->randomNumber(9, true)),
-            'email'             => Str::random(10).'@gmail.com',
+            'phone'             => $this->faker->numerify('9#########'),
+            'email'             => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password'          => static::$password ??= Hash::make('password'),
             'remember_token'    => Str::random(10),

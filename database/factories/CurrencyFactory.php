@@ -17,9 +17,9 @@ class CurrencyFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'   => fake()->text(25),
-            'iso_4'  => fake()->text(5),
-            'symbol' => fake()->randomNumber(2, true),
+            'name'   => $this->faker->text(25),
+            'iso_4'  => $this->faker->text(5),
+            'symbol' => $this->faker->randomNumber(2, true),
         ];
     }
 }

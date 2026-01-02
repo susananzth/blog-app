@@ -18,12 +18,12 @@ class PostFactory extends Factory
      */
     public function definition(): array
     {
-        $title = fake()->text(150);
+        $title = $this->faker->text(150);
         return [
             'user_id' => User::inRandomOrder()->first()->id,
             'title'   => $title,
             'slug'    => Str::slug($title, '-'),
-            'body'    => fake()->paragraph(),
+            'body'    => $this->faker->paragraph(),
             'status'  => 1,
         ];
     }

@@ -22,6 +22,7 @@ class AuthGates
         $user = Auth::user();
 
         if ($user) {
+            // Optimizamos la carga para no saturar la base de datos
             $roles            = Role::where('status', true)->with('permissions')->get();
             $permissionsArray = [];
 
@@ -33,6 +34,7 @@ class AuthGates
 
             foreach ($permissionsArray as $title => $roles) {
                 Gate::define($title, function ($user) use ($roles) {
+                    // Verificamos si alguno de los roles del usuario coincide con los permitidos
                     return count(array_intersect($user->roles->pluck('id')->toArray(), $roles)) > 0;
                 });
             }

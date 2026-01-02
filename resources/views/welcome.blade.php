@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-layouts.guest>
     <div class="container mx-auto px-4">
         <h4 class="border-b text-4xl leading-tight mb-4 pt-8">
             Sistema de Blog (Breeze Livewire)
@@ -68,4 +68,4 @@
             </li>
         </ul>
     </div>
-</x-guest-layout>
+</x-layouts.guest>

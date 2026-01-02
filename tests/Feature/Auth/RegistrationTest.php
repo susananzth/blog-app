@@ -5,10 +5,8 @@ namespace Tests\Feature\Auth;
 use App\Models\City;
 use App\Models\Country;
 use App\Models\DocumentType;
-use App\Http\Livewire\Auth\RegisterUser;
-use App\Providers\RouteServiceProvider;
+use App\Livewire\Auth\Register;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -16,16 +14,16 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_component_exists_on_the_page()
+    public function test_registration_screen_can_be_rendered(): void
     {
-        $this->get(route('register'))
-            ->assertStatus(200)
-            ->assertSeeLivewire(RegisterUser::class);
+        $response = $this->get('/register');
+
+        $response->assertStatus(200);
     }
 
     public function test_new_users_can_register(): void
     {
-        Livewire::test(RegisterUser::class)
+        $response = Livewire::test(Register::class)
             ->set('first_name', fake()->firstName())
             ->set('last_name', fake()->lastName())
             ->set('document_type_id', DocumentType::inRandomOrder()->first()->id)
@@ -37,9 +35,12 @@ class RegistrationTest extends TestCase
             ->set('address', fake()->streetAddress())
             ->set('password', 'password')
             ->set('password_confirmation', 'password')
-            ->call('store')
-            ->assertStatus(200)
+            ->call('register');
+
+        $response
             ->assertHasNoErrors()
-            ->assertRedirect(RouteServiceProvider::HOME);
+            ->assertRedirect(route('dashboard', absolute: false));
+
+        $this->assertAuthenticated();
     }
 }

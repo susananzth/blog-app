@@ -18,9 +18,9 @@ class StateFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'       => fake()->text(25),
+            'name'       => $this->faker->text(25),
             'country_id' => Country::inRandomOrder()->first()->id,
-            'iso_2'      => fake()->randomNumber(3, true),
+            'iso_2'      => $this->faker->randomNumber(3, true),
         ];
     }
 }

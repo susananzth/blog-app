@@ -2,9 +2,9 @@
 
 namespace App\Http\Livewire;
 
-use DB;
 use App\Http\Requests\CountryRequest;
 use App\Models\Country;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Title;
 use Livewire\Component;

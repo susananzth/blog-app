@@ -1,15 +1,12 @@
-<x-slot name="header">
-    <h2 class="font-semibold text-xl text-txtdark-800 dark:text-txtdark-200 leading-tight">
-        {{ __('Dashboard') }}
-    </h2>
-</x-slot>
+<x-layouts.app>
+    <div class="py-6">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-5">
 
-<div class="py-12">
-    <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white dark:bg-secondary-800 overflow-hidden shadow-sm sm:rounded-lg">
-            <div class="p-6 text-txtdark-900 dark:text-txtdark-100">
-                {{ __("You're logged in!") }}
-            </div>
+            <h2 class="text-3xl font-extrabold text-gray-800 border-b pb-2 mb-6">
+                <i class="fas fa-gear text-gray-500 me-1"></i>
+                {{ __('Dashboard') }}
+            </h2>
+            {{ __("You're logged in!") }}
         </div>
     </div>
-</div>
+</x-layouts.app>

@@ -17,9 +17,9 @@ class PermissionFactory extends Factory
     public function definition(): array
     {
         return [
-            'title'      => fake()->text(25),
-            'menu'       => fake()->text(10),
-            'permission' => fake()->text(10),
+            'title'      => $this->faker->text(25),
+            'menu'       => $this->faker->text(10),
+            'permission' => $this->faker->text(10),
         ];
     }
 }

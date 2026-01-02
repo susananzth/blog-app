@@ -17,7 +17,7 @@ class TagFactory extends Factory
     public function definition()
     {
         return [
-            'name' => fake()->text(25),
+            'name' => $this->faker->text(25),
         ];
     }
 }

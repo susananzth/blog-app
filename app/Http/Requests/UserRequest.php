@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rule;
 
 class UserRequest extends FormRequest
 {
@@ -25,6 +26,7 @@ class UserRequest extends FormRequest
         $baseRules = [
             'first_name'       => ['required', 'string', 'max:150'],
             'last_name'        => ['required', 'string', 'max:150'],
+            'username'         => ['required', 'string', 'max:255'],
             'image'            => ['nullable', 'file', 'mimes:jpg,jpeg,png', 'max:3000'],
             'document_type_id' => ['required', 'integer', 'exists:document_types,id'],
             'document_number'  => ['required', 'string', 'max:50'],
@@ -34,14 +36,17 @@ class UserRequest extends FormRequest
             'phone'            => ['required', 'string', 'max:50'],
             'email'            => ['required', 'string', 'email', 'max:255'],
             'password'         => ['nullable', 'confirmed', Password::defaults()],
-            'status'           => ['nullable']
+            'status'           => ['nullable'],
+            'roles'            => ['array']
         ];
 
         if ($userId) {
-            $baseRules['email'][] = 'unique:users,email,' . $userId;
-            $baseRules['status'][] = ['required', 'boolean'];
+            $baseRules['email'][]    = 'unique:users,email,' . $userId;
+            $baseRules['username'][] = 'unique:users,username,' . $userId;
+            $baseRules['status'][]   = ['required', 'boolean'];
         } else {
-            $baseRules['email'][] = 'unique:users,email';
+            $baseRules['email'][]    = 'unique:users,email';
+            $baseRules['password'][] = 'required';
         }
 
         return $baseRules;

@@ -17,11 +17,11 @@ class CountryFactory extends Factory
     public function definition(): array
     {
         return [
-            'name'       => fake()->text(25),
-            'iso_2'      => fake()->randomNumber(2, true),
-            'iso_3'      => fake()->randomNumber(3, true),
-            'iso_number' => fake()->randomNumber(2, true),
-            'phone_code' => fake()->randomNumber(2, true),
+            'name'       => $this->faker->text(25),
+            'iso_2'      => $this->faker->randomNumber(2, true),
+            'iso_3'      => $this->faker->randomNumber(3, true),
+            'iso_number' => $this->faker->randomNumber(2, true),
+            'phone_code' => $this->faker->randomNumber(2, true),
         ];
     }
 }

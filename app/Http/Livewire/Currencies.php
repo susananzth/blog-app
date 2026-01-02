@@ -2,10 +2,10 @@
 
 namespace App\Http\Livewire;
 
-use DB;
 use App\Http\Requests\CurrencyRequest;
 use App\Models\Country;
 use App\Models\Currency;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Title;
 use Livewire\Component;

@@ -2,7 +2,6 @@
 
 namespace App\Http\Livewire;
 
-use DB;
 use App\Http\Requests\UserRequest;
 use App\Models\City;
 use App\Models\Country;
@@ -10,6 +9,7 @@ use App\Models\DocumentType;
 use App\Models\Image;
 use App\Models\State;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
